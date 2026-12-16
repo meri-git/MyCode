@@ -1,0 +1,397 @@
+GES-C02 SnowPro Specialty: Gen AI — Gemini Notebook URL Study Pack
+Prepared from:
+1) SnowPro Specialty: Gen AI Exam Study Guide (Last Updated: April 30, 2026)
+2) Kratika Sharma, “SnowPro Specialty: Gen AI (GES-C02) — What Changed from GES-C01” (July 21, 2026)
+3) Current Snowflake documentation pages corresponding to the study-guide topics
+
+HOW TO USE
+- Add the URLs below to a Gemini Notebook as source material.
+- Snowflake documentation is the primary study source.
+- The Medium article is included as supplementary context on what changed in C02.
+- URLs are grouped by the four GES-C02 exam domains.
+- Some resources overlap domains because the official study guide explicitly tests the same capability in multiple contexts.
+
+================================================================================
+DOMAIN 1.0 — SNOWFLAKE FOR GEN AI OVERVIEW (18%)
+================================================================================
+
+# Core Cortex / Gen AI platform
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork
+https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code
+
+# Cortex Code — Snowsight, CLI, sessions and commands
+https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code
+https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-cli
+https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-cli/cli-commands
+https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-cli/session-management
+https://docs.snowflake.com/en/user-guide/cortex-code/observability
+
+# Snowflake Copilot Inline
+https://docs.snowflake.com/en/user-guide/snowflake-copilot-inline
+
+# Cortex fine-tuning
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/fine-tuning
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/fine-tuning-arctic
+
+# Cortex Search
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/query-cortex-search-service
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-agents
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-costs
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-customize-scoring
+
+# Cortex Analyst / Semantic Views
+https://docs.snowflake.com/en/user-guide/views-semantic/overview
+https://docs.snowflake.com/en/user-guide/views-semantic/autopilot
+https://docs.snowflake.com/en/user-guide/views-semantic/semantic-view-yaml-spec
+https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-custom-instructions
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-rest-api
+
+# Cortex Agents / MCP / Knowledge Extensions
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-manage
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-run
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-knowledge-extensions/cke-overview
+
+# Snowflake Intelligence / CoWork
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-cowork
+
+# Cross-region inference and model availability
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cross-region-inference
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/model-availability
+
+# Interfaces / REST API / AI Studio
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-rest-api
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-run
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/query-cortex-search-service
+
+# Bring Your Own Model — Model Registry / SPCS
+https://docs.snowflake.com/en/developer-guide/snowflake-ml/model-registry/overview
+https://docs.snowflake.com/en/developer-guide/snowpark-container-services/overview
+https://docs.snowflake.com/en/developer-guide/snowpark-container-services/tutorials/tutorial-1
+https://docs.snowflake.com/en/developer-guide/snowpark-container-services/tutorials/fine-tuning-llama2
+https://docs.snowflake.com/en/developer-guide/snowpark-container-services/overview
+
+# Vector embeddings / ML overview
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql
+https://docs.snowflake.com/en/sql-reference/functions-vector
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/embeddings
+https://docs.snowflake.com/en/user-guide/snowflake-ml/modeling
+
+# Supplementary C02 change analysis
+https://medium.com/@sharma.kratika128/snowpro-specialty-gen-ai-ges-c02-what-changed-from-ges-c01-8e66a2ea31c6
+
+
+================================================================================
+DOMAIN 2.0 — SNOWFLAKE GEN AI FUNCTIONS (38%)
+================================================================================
+
+# Master Cortex AI / AISQL functions reference
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/llm-functions
+https://docs.snowflake.com/en/sql-reference/functions-cortex
+
+# LLM functions and structured outputs
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/complete
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-complete
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/complete-structured-outputs
+https://docs.snowflake.com/en/sql-reference/functions/ai_complete
+https://docs.snowflake.com/en/sql-reference/functions/complete
+https://docs.snowflake.com/en/sql-reference/functions/try_complete
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-cost
+
+# Task-specific AI functions
+https://docs.snowflake.com/en/sql-reference/functions/ai_classify
+https://docs.snowflake.com/en/sql-reference/functions/ai_extract
+https://docs.snowflake.com/en/sql-reference/functions/ai_filter
+https://docs.snowflake.com/en/sql-reference/functions/ai_agg
+https://docs.snowflake.com/en/sql-reference/functions/ai_translate
+https://docs.snowflake.com/en/sql-reference/functions/ai_sentiment
+https://docs.snowflake.com/en/sql-reference/functions/ai_redact
+https://docs.snowflake.com/en/sql-reference/functions/ai_transcribe
+https://docs.snowflake.com/en/sql-reference/functions/ai_embed
+https://docs.snowflake.com/en/sql-reference/functions/ai_similarity
+https://docs.snowflake.com/en/sql-reference/functions/ai_parse_document
+https://docs.snowflake.com/en/sql-reference/functions/summarize
+https://docs.snowflake.com/en/sql-reference/functions/ai_summarize_agg
+
+# Helper functions / prompt and token handling
+https://docs.snowflake.com/en/sql-reference/functions/ai_count_tokens
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/prompting
+https://docs.snowflake.com/en/sql-reference/functions/prompt
+https://docs.snowflake.com/en/sql-reference/functions/to_file
+https://docs.snowflake.com/en/sql-reference/functions/split_text_recursive_character
+https://docs.snowflake.com/en/sql-reference/functions/split_text_markdown_header
+
+# Vector functions — explicitly expanded in C02
+https://docs.snowflake.com/en/sql-reference/functions-vector
+https://docs.snowflake.com/en/sql-reference/functions/vector_inner_product
+https://docs.snowflake.com/en/sql-reference/functions/vector_l1_distance
+https://docs.snowflake.com/en/sql-reference/functions/vector_l2_distance
+https://docs.snowflake.com/en/sql-reference/functions/vector_cosine_similarity
+https://docs.snowflake.com/en/sql-reference/functions/vector_normalize
+https://docs.snowflake.com/en/sql-reference/functions/vector_truncate
+https://docs.snowflake.com/en/sql-reference/functions/vector_sum
+https://docs.snowflake.com/en/sql-reference/functions/vector_min
+https://docs.snowflake.com/en/sql-reference/functions/vector_max
+https://docs.snowflake.com/en/sql-reference/functions/vector_avg
+
+# Vector embeddings
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/embeddings
+
+# Cortex Search / RAG / chunking / embeddings / reranking
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/query-cortex-search-service
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-customize-scoring
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-agents
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-costs
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/tutorials
+
+# Cortex Analyst
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst
+https://docs.snowflake.com/en/user-guide/views-semantic/overview
+https://docs.snowflake.com/en/user-guide/views-semantic/autopilot
+https://docs.snowflake.com/en/user-guide/views-semantic/semantic-view-yaml-spec
+https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-custom-instructions
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-rest-api
+
+# Multimodal Analytics
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-multimodal
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-documents
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-complete-document-intelligence
+
+# Provisioned Throughput / model choice / performance
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/provisioned-throughput
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/model-selection
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability
+
+# Application interfaces and multi-turn conversations
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api
+https://docs.snowflake.com/en/developer-guide/streamlit/about-streamlit
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-run
+
+# Data pipelines / Cortex functions
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql
+https://docs.snowflake.com/en/user-guide/tasks-intro
+https://docs.snowflake.com/en/user-guide/streams-intro
+
+# Snowpark Container Services / Model Registry
+https://docs.snowflake.com/en/developer-guide/snowpark-container-services/overview
+https://docs.snowflake.com/en/developer-guide/snowpark-container-services/tutorials/tutorial-1
+https://docs.snowflake.com/en/developer-guide/snowflake-ml/model-registry/overview
+https://docs.snowflake.com/en/developer-guide/snowflake-ml/model-registry/model-registry-snowpark-ml
+
+# Additional hands-on / learning resources from the C02 guide
+https://quickstarts.snowflake.com/
+https://www.snowflake.com/en/developers/guides/
+https://www.snowflake.com/en/developers/resources/
+
+
+================================================================================
+DOMAIN 3.0 — SNOWFLAKE GEN AI GOVERNANCE (29%)
+================================================================================
+
+# Governance and availability overview
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability/ai-cost-management-and-governance
+
+# Model access controls / privileges / allowlists
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-privileges-and-access
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-llm-allowlist
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api
+
+# Cortex roles and RBAC
+https://docs.snowflake.com/en/user-guide/security-access-control-overview
+https://docs.snowflake.com/en/user-guide/security-access-control-configure
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-privileges-and-access
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/query-cortex-search-service
+
+# REST API authentication
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup
+https://docs.snowflake.com/en/developer-guide/sql-api/authenticating
+
+# Cross-region inference / regional considerations
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cross-region-inference
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/model-availability
+
+# Sensitive data / PII / Cortex Guard / redaction
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/redact-pii
+https://docs.snowflake.com/en/sql-reference/functions/ai_redact
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-guard
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability
+
+# Cost governance — master reference
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability/ai-cost-management-and-governance
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/pricing
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-cost
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-costs
+
+# Usage history / monitoring views
+https://docs.snowflake.com/en/sql-reference/account-usage/cortex_analyst_usage_history
+https://docs.snowflake.com/en/sql-reference/account-usage/cortex_aisql_usage_history
+https://docs.snowflake.com/en/sql-reference/account-usage/cortex_search_daily_usage_history
+https://docs.snowflake.com/en/sql-reference/account-usage/cortex_rest_api_usage_history
+https://docs.snowflake.com/en/sql-reference/account-usage/cortex_provisioned_throughput_usage_history
+https://docs.snowflake.com/en/sql-reference/account-usage/metering_daily_history
+https://docs.snowflake.com/en/sql-reference/account-usage/metering_history
+
+# Cortex Agents cost considerations
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability/ai-cost-management-and-governance
+
+# Cortex Search cost categories / controls
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-costs
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview
+
+# Object tagging / cost attribution
+https://docs.snowflake.com/en/user-guide/object-tagging
+https://docs.snowflake.com/en/user-guide/cost-exploration
+https://docs.snowflake.com/en/user-guide/cost-exploration/usage-cost
+
+# AI Observability
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-observability
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-observability/evaluate-ai-applications
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-observability/reference
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-observability/events
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-observability/trulens
+
+# Cortex Analyst observability / evaluation
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-admin-observability
+https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository
+
+# TruLens / AI application evaluation
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-observability
+https://www.trulens.org/
+
+# Supplementary C02 change analysis
+https://medium.com/@sharma.kratika128/snowpro-specialty-gen-ai-ges-c02-what-changed-from-ges-c01-8e66a2ea31c6
+
+
+================================================================================
+DOMAIN 4.0 — SNOWFLAKE DOCUMENT PROCESSING (15%)
+================================================================================
+
+# Document Processing overview
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-documents
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/document-processing-playground
+
+# AI_PARSE_DOCUMENT — core topic
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/parse-document
+https://docs.snowflake.com/en/sql-reference/functions/ai_parse_document
+
+# AI_PARSE_DOCUMENT arguments / OCR / LAYOUT / page splitting and limits
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/parse-document
+https://docs.snowflake.com/en/sql-reference/functions/ai_parse_document
+
+# AI_EXTRACT — structured extraction and prompting
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/document-extraction
+https://docs.snowflake.com/en/sql-reference/functions/ai_extract
+
+# Working with documents in Snowflake Cortex
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-documents
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-complete-document-intelligence
+
+# Document upload / staged files / scoped file URLs
+https://docs.snowflake.com/en/user-guide/unstructured-data/stage-unstructured-data
+https://docs.snowflake.com/en/sql-reference/functions/build_scoped_file_url
+https://docs.snowflake.com/en/sql-reference/functions/get_presigned_url
+
+# Document extraction / document AI functions
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/document-extraction
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-documents
+
+# Automated pipelines with Streams and Tasks
+https://docs.snowflake.com/en/user-guide/streams-intro
+https://docs.snowflake.com/en/user-guide/tasks-intro
+https://docs.snowflake.com/en/user-guide/tasks-intro-tutorials
+
+# AI_EMBED for searchable document content
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/embeddings
+https://docs.snowflake.com/en/sql-reference/functions/ai_embed
+
+# Fine-tuning arctic-extract
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/arctic-extract-finetuning
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/fine-tuning
+
+# Document Processing Playground / hands-on
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/document-processing-playground
+https://quickstarts.snowflake.com/
+
+# Document Q&A / RAG
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-agents
+
+# Supplementary C02 change analysis
+https://medium.com/@sharma.kratika128/snowpro-specialty-gen-ai-ges-c02-what-changed-from-ges-c01-8e66a2ea31c6
+
+
+================================================================================
+HIGH-PRIORITY C02 REVISION SET
+================================================================================
+
+If Gemini Notebook source limits force you to choose only a smaller subset, prioritize these:
+
+DOMAIN 1
+https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code
+https://docs.snowflake.com/en/user-guide/snowflake-copilot-inline
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst
+https://docs.snowflake.com/en/user-guide/views-semantic/autopilot
+https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-knowledge-extensions/cke-overview
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability
+
+DOMAIN 2
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql
+https://docs.snowflake.com/en/sql-reference/functions-vector
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-multimodal
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/provisioned-throughput
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api
+https://docs.snowflake.com/en/developer-guide/snowpark-container-services/overview
+https://docs.snowflake.com/en/developer-guide/snowflake-ml/model-registry/overview
+
+DOMAIN 3
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-privileges-and-access
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/redact-pii
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability/ai-cost-management-and-governance
+https://docs.snowflake.com/en/sql-reference/account-usage/cortex_analyst_usage_history
+https://docs.snowflake.com/en/sql-reference/account-usage/cortex_aisql_usage_history
+https://docs.snowflake.com/en/sql-reference/account-usage/cortex_search_daily_usage_history
+https://docs.snowflake.com/en/sql-reference/account-usage/cortex_rest_api_usage_history
+https://docs.snowflake.com/en/sql-reference/account-usage/cortex_provisioned_throughput_usage_history
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-observability
+
+DOMAIN 4
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/parse-document
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/document-extraction
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/document-processing-playground
+https://docs.snowflake.com/en/user-guide/snowflake-cortex/arctic-extract-finetuning
+https://docs.snowflake.com/en/user-guide/streams-intro
+https://docs.snowflake.com/en/user-guide/tasks-intro
+https://docs.snowflake.com/en/sql-reference/functions/get_presigned_url
+
+END OF STUDY URL PACK

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GES-C02 Day 1 — Domain 3 Governance Foundations</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--ink:#e8eef8;--muted:#a9b8cc;--accent:#54c4e8;--line:#2a3a54;--good:#8ed5b5}
+[data-theme="light"]{color-scheme:light;--bg:#f4f7fb;--panel:#fff;--panel2:#edf3f9;--ink:#172235;--muted:#52627a;--accent:#087fa5;--line:#d4dfeb;--good:#16734b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1080px;margin:auto;padding:28px 18px 60px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:.3rem 0 .7rem}h2{font-size:1.35rem;margin:1.3rem 0 .5rem}h3{font-size:1.05rem;margin:1rem 0 .4rem}
+p,li{max-width:88ch}.muted,small{color:var(--muted)}.meta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 11px;font-size:.86rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:650}
+.tab[aria-selected="true"]{background:var(--accent);color:#071421;border-color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
+.callout{border-left:4px solid var(--accent);background:var(--panel2);padding:12px 15px;border-radius:8px;margin:14px 0}
+.exam{border-left-color:#e8b85c}.prod{border-left-color:var(--good)}
+code{background:var(--panel2);padding:2px 5px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{position:relative;overflow:auto;background:#07101d;color:#e7f1ff;border:1px solid #263953;border-radius:12px;padding:16px;line-height:1.5}
+pre code{background:none;padding:0;color:inherit}.copy{float:right;margin:0 0 8px 8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:5px 9px;border-radius:7px;cursor:pointer}
+table{border-collapse:collapse;width:100%;display:block;overflow:auto;margin:14px 0}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;min-width:150px}th{background:var(--panel2)}
+label.q{display:block;padding:10px 0;border-bottom:1px solid var(--line)}textarea,input[type=text]{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
+textarea{min-height:120px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button.action{border:0;background:var(--accent);color:#061522;font-weight:750;padding:10px 14px;border-radius:9px;cursor:pointer}
+.hidden{display:none}.footer{margin-top:30px;color:var(--muted);font-size:.9rem}a{color:var(--accent)}
+</style></head><body><main>
+<div class="eyebrow">SnowPro Specialty: Generative AI · GES-C02</div><h1>Day 1 — Domain 3 Governance Foundations</h1>
+<p class="muted">A 60-minute opening session focused on the governance control plane: model authorization, feature authorization, and role-based access.</p>
+<div class="meta"><span class="pill">13 Dec 2026</span><span class="pill">Domain 3.0 · 29%</span><span class="pill">Objectives 3.1 + 3.2</span><span class="pill">Baseline session</span></div>
+<button class="copy" id="themeBtn" type="button">Toggle light / dark</button>
+<nav role="tablist" aria-label="Study steps">
+<button class="tab" role="tab" aria-selected="true" aria-controls="t1" id="b1">1 · Concept</button><button class="tab" role="tab" aria-selected="false" aria-controls="t2" id="b2">2 · Deep dive</button><button class="tab" role="tab" aria-selected="false" aria-controls="t3" id="b3">3 · Scenario lab</button><button class="tab" role="tab" aria-selected="false" aria-controls="t4" id="b4">4 · Quiz</button></nav>
+<section class="panel" role="tabpanel" id="t1" aria-labelledby="b1">
+<h2>Step 1 — Concept & architecture</h2><h3>The governance control plane has distinct gates</h3>
+<p>Do not treat “Cortex access” as one permission. A successful request can depend on several independent authorization layers:</p>
+<ol><li><b>Feature/function authorization:</b> does the active role have the account-level or per-function privilege, plus the required Snowflake database role?</li>
+<li><b>Model authorization:</b> is the selected model available to the role through model-level RBAC/application roles (or, for legacy compatibility, the account allowlist)?</li>
+<li><b>Object/data authorization:</b> can the caller use the Agent/Search/Analyst objects, underlying database/schema/tables, warehouse, stages, and tools?</li>
+<li><b>Request identity:</b> which user and role does the SQL session or REST request actually present, including active secondary roles?</li></ol>
+<div class="callout"><b>Mental model:</b> Feature entitlement ≠ model entitlement ≠ data/object entitlement. A grant at one layer does not automatically satisfy the others.</div>
+<h3>Why this matters</h3><ul><li>Least privilege: a role that only needs scalar AI functions should not automatically receive all Cortex service capabilities.</li><li>Model governance: restrict access to specific models independently of broad AI feature access.</li><li>Agent governance: the agent's tools execute under a caller context; role activation and data policies affect what the agent can actually retrieve.</li><li>Auditability: authorization failures should be diagnosed layer-by-layer rather than solved by granting broad access.</li></ul>
+<div class="callout exam"><b>Exam-critical:</b> Domain 3 includes model access controls, roles, individual privileges, REST API authentication, sensitive-data controls, cost monitoring, and observability. The official guide lists roles including <code>CORTEX_USER</code>, <code>CORTEX_ANALYST_USER</code>, <code>CORTEX_AGENT_USER</code>, and <code>CORTEX_EMBED_USER</code>; current docs must be consulted for the exact feature/role matrix.</div>
+<div class="callout prod"><b>Production best practice:</b> separate platform administration, model allow decisions, application execution, data access, and cost ownership into deliberate role boundaries. Avoid broad grants as a troubleshooting shortcut.</div></section>
+<section class="panel hidden" role="tabpanel" id="t2" aria-labelledby="b2">
+<h2>Step 2 — Technical deep dive</h2><h3>A. Cortex AI Functions: account privilege + database role</h3>
+<p>Current documentation states that Cortex AI Functions require both <code>USE AI FUNCTIONS</code> (or the applicable per-function privilege) and one of <code>SNOWFLAKE.CORTEX_USER</code> or <code>SNOWFLAKE.AI_FUNCTIONS_USER</code>. <code>AI_FUNCTIONS_USER</code> is narrower: it covers scalar AI functions, excluding aggregate functions, without granting access to Cortex Agent, Analyst, Fine-tuning, or Search services.</p>
+<pre><button class="copy" type="button">Copy SQL</button><code>USE ROLE ACCOUNTADMIN;
+
+-- Remove blanket function access from PUBLIC
+REVOKE USE AI FUNCTIONS ON ACCOUNT FROM ROLE PUBLIC;
+
+-- Create a role with only AI_COMPLETE access
+CREATE ROLE ai_complete_user_role;
+GRANT USE AI FUNCTION AI_COMPLETE ON ACCOUNT
+  TO ROLE ai_complete_user_role;
+GRANT DATABASE ROLE SNOWFLAKE.CORTEX_USER
+  TO ROLE ai_complete_user_role;
+
+GRANT ROLE ai_complete_user_role TO USER example_user;</code></pre>
+<p class="muted">The privilege and role are conjunctive: a per-function grant does not replace the required database role. If blanket <code>USE AI FUNCTIONS</code> remains granted, revoking an individual function grant does not block that function.</p>
+<h3>B. Model-level RBAC: current preferred mechanism</h3><p>Snowflake represents Cortex models as objects in <code>SNOWFLAKE.MODELS</code>. Application roles grant model usage to account roles. The model schema refreshes daily and creates per-model application roles plus <code>CORTEX-MODEL-ROLE-ALL</code>.</p>
+<pre><button class="copy" type="button">Copy SQL</button><code>-- Grant one model to a custom account role
+GRANT APPLICATION ROLE
+  SNOWFLAKE."CORTEX-MODEL-ROLE-LLAMA3.1-70B"
+  TO ROLE MY_ROLE;
+
+-- Grant all current and future models
+GRANT APPLICATION ROLE
+  SNOWFLAKE."CORTEX-MODEL-ROLE-ALL"
+  TO ROLE MY_ROLE;</code></pre>
+<div class="callout exam"><b>Lifecycle/version trap:</b> The uploaded April 2026 exam guide still names the account-level allowlist parameter. Current Snowflake docs label <code>CORTEX_MODELS_ALLOWLIST</code> legacy/deprecated and recommend model-level RBAC. Docs state the parameter became restricted to setting <code>'None'</code> from August 2026, with removal planned later in 2026. As of this module's 13 Dec 2026 date, do not assume the parameter remains usable; verify the live page before relying on it. Know the legacy name because it appears in the guide.</div>
+<h3>C. Cortex Agents: request context is security context</h3><p>For <code>agent:run</code>, Snowflake documents <code>CORTEX_USER</code> or the narrower <code>CORTEX_AGENT_USER</code>. The request identity is established by the authentication method; the role comes from <code>X-Snowflake-Role</code> or the user's default role when the header is omitted. Agent callers also need USAGE on the agent, containing database/schema, and configured tool warehouses. Underlying row access and masking policies are evaluated using active roles.</p>
+<pre><button class="copy" type="button">Copy SQL</button><code>GRANT USAGE ON DATABASE &lt;database_name&gt; TO ROLE &lt;role_name&gt;;
+GRANT USAGE ON SCHEMA &lt;database_name&gt;.&lt;schema_name&gt;
+  TO ROLE &lt;role_name&gt;;
+GRANT USAGE ON AGENT
+  &lt;database_name&gt;.&lt;schema_name&gt;.&lt;agent_name&gt;
+  TO ROLE &lt;role_name&gt;;
+GRANT USAGE ON WAREHOUSE &lt;warehouse_name&gt;
+  TO ROLE &lt;role_name&gt;;</code></pre>
+<div class="callout"><b>Important secondary-role nuance:</b> with the default <code>DEFAULT_SECONDARY_ROLES = ('ALL')</code>, every role granted to a user can be active for agent queries. Snowflake recommends using <code>IS_ROLE_IN_SESSION</code> in policies rather than checking only <code>CURRENT_ROLE</code>. If you need the agent limited to the primary role, docs describe setting <code>DEFAULT_SECONDARY_ROLES = ()</code> or using a role-restricted programmatic access token.</div>
+<h3>D. What to verify in the next sessions</h3><ul><li>Exact feature-specific privilege requirements for Cortex Analyst, Search, Agents, embeddings, and Snowflake Intelligence.</li><li>REST authentication methods and role header behavior for the specific API being used.</li><li>Model availability by region and cross-region inference settings.</li><li>Current lifecycle and deprecation status; do not memorize a stale parameter as the production recommendation.</li></ul></section>
+<section class="panel hidden" role="tabpanel" id="t3" aria-labelledby="b3">
+<h2>Step 3 — Enterprise scenario lab</h2><p><b>Scenario: regulated enterprise AI platform</b></p><p>A global enterprise has three teams:</p>
+<ul><li><b>Claims analysts:</b> need AI classification and extraction over approved claims records, but must not call arbitrary LLM functions or access Cortex Search.</li><li><b>Knowledge assistants:</b> use a Cortex Agent that calls Cortex Search and SQL tools. The underlying claims tables have row access and masking policies.</li><li><b>Model governance team:</b> approves a small set of models for production and must be able to revoke one model without removing all AI functionality.</li></ul>
+<p>The platform currently grants broad Cortex access to <code>PUBLIC</code>. A REST integration calls the agent but sometimes sees more rows than expected because users have several roles assigned.</p>
+<h3>Your assignment — do not jump straight to broad grants</h3><ol><li>Draw or describe the authorization layers for the claims AI function call, the Agent API call, and the model selection.</li><li>Propose a least-privilege role design. State which permissions belong at account level, which are Snowflake database/application roles, and which are object USAGE grants.</li><li>Explain how you would constrain model access to the approved model set and how a single model could be revoked.</li><li>Diagnose the unexpected row visibility. Which role context and policy function would you inspect? What configuration could constrain the agent to its primary role?</li><li>List the exact evidence you would capture to prove the design works: grant inspection, positive tests, and negative tests.</li></ol>
+<label for="scenario">Write your design and reasoning here:</label><textarea id="scenario" placeholder="Describe the roles, grants, model policy, REST role context, row-policy behavior, and validation plan..."></textarea>
+<div class="callout exam"><b>Exam discipline:</b> identify the smallest missing authorization layer. “Grant ACCOUNTADMIN” or “grant everything to PUBLIC” is not an acceptable architecture defense.</div></section>
+<section class="panel hidden" role="tabpanel" id="t4" aria-labelledby="b4">
+<h2>Step 4 — Baseline quiz</h2><p class="muted">Four original scenario questions. Select your answers; no answer key or explanations are shown in this initial module.</p>
+<h3>Q1 — Multiple choice</h3><p>A role has <code>USE AI FUNCTION AI_COMPLETE</code> on the account but the query is still denied. Which missing requirement is explicitly documented for Cortex AI Functions?</p>
+<label class="q"><input type="radio" name="q1" value="A"> A. USAGE on a virtual warehouse is the only remaining requirement.</label><label class="q"><input type="radio" name="q1" value="B"> B. The role also needs an applicable SNOWFLAKE database role, such as CORTEX_USER or AI_FUNCTIONS_USER.</label><label class="q"><input type="radio" name="q1" value="C"> C. The user must own the model object.</label><label class="q"><input type="radio" name="q1" value="D"> D. The role must have CORTEX_AGENT_USER.</label>
+<h3>Q2 — Multiple select</h3><p>A team needs scalar AI functions only and must not receive Cortex Agent, Analyst, Fine-tuning, or Search access through the function role. Which statements are correct? Select all that apply.</p>
+<label class="q"><input type="checkbox" name="q2" value="A"> A. AI_FUNCTIONS_USER is designed for scalar AI functions, excluding aggregate functions.</label><label class="q"><input type="checkbox" name="q2" value="B"> B. The account-level USE AI FUNCTIONS privilege (or per-function privilege) is also required.</label><label class="q"><input type="checkbox" name="q2" value="C"> C. CORTEX_AGENT_USER is the narrowest role for scalar functions.</label><label class="q"><input type="checkbox" name="q2" value="D"> D. AI_FUNCTIONS_USER is granted to PUBLIC by default.</label>
+<h3>Q3 — Multiple choice</h3><p>A security team wants per-role control over which Cortex models users can invoke. What is the current recommended control plane?</p>
+<label class="q"><input type="radio" name="q3" value="A"> A. Use only the legacy CORTEX_MODELS_ALLOWLIST parameter for all future deployments.</label><label class="q"><input type="radio" name="q3" value="B"> B. Grant model application roles representing objects in SNOWFLAKE.MODELS to the appropriate account roles.</label><label class="q"><input type="radio" name="q3" value="C"> C. Grant imported privileges on the entire SNOWFLAKE database to every user.</label><label class="q"><input type="radio" name="q3" value="D"> D. Use a warehouse resource monitor as the model authorization mechanism.</label>
+<h3>Q4 — Multiple select</h3><p>A Cortex Agent's SQL tool returns rows that the caller did not expect. Which investigation steps align with Snowflake's documented authorization model? Select all that apply.</p>
+<label class="q"><input type="checkbox" name="q4" value="A"> A. Inspect the request's active role and any active secondary roles.</label><label class="q"><input type="checkbox" name="q4" value="B"> B. Review row access/masking policies and prefer IS_ROLE_IN_SESSION where role hierarchy matters.</label><label class="q"><input type="checkbox" name="q4" value="C"> C. Assume CURRENT_ROLE always represents every role contributing to policy evaluation.</label><label class="q"><input type="checkbox" name="q4" value="D"> D. Consider DEFAULT_SECONDARY_ROLES = () or a role-restricted PAT if primary-role-only access is required.</label>
+<div class="actions"><button class="action" id="submitBtn" type="button">Prepare my answers</button><button class="action" id="clearBtn" type="button">Clear selections</button></div>
+<div id="answerPreview" class="callout hidden" aria-live="polite"></div><label for="confidence">Confidence (1–5) and any uncertainty:</label><input type="text" id="confidence" placeholder="e.g. 3/5 — unsure about per-function grant interaction">
+<p class="muted">When finished, send your Q1–Q4 selections plus your scenario response in chat. I will grade every choice, explain distractors, identify the precise knowledge gap, and give you a memory aid. The module intentionally does not reveal answers.</p></section>
+<div class="footer"><p><b>Official source basis:</b> Uploaded SnowPro Specialty: Gen AI Exam Study Guide (30 Apr 2026), Domain 3, pp. 11–12; companion URL pack, Domain 3 reference list; current Snowflake documentation:</p><ul><li><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-privileges-and-access" target="_blank" rel="noopener">Cortex AI Functions privileges and model access</a></li><li><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/governance-and-availability/model-access-control" target="_blank" rel="noopener">Model access control</a></li><li><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup" target="_blank" rel="noopener">Cortex Agents access control and authentication</a></li></ul><p class="muted">Feature lifecycle note: model-level RBAC is the recommended current mechanism; the allowlist parameter is legacy/deprecated. Verify the live docs again before the exam.</p></div>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('[role="tab"]')],panels=[...document.querySelectorAll('[role="tabpanel"]')];
+tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{tabs.forEach((t,j)=>t.setAttribute('aria-selected',String(i===j)));panels.forEach((p,j)=>p.classList.toggle('hidden',i!==j));}));
+document.querySelectorAll('pre').forEach(pre=>{const b=pre.querySelector('.copy');b.addEventListener('click',async()=>{const txt=pre.querySelector('code').innerText;try{await navigator.clipboard.writeText(txt);b.textContent='Copied';}catch(e){b.textContent='Select and copy';}});});
+document.getElementById('themeBtn').addEventListener('click',()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='light'?'':'light';});
+document.getElementById('submitBtn').addEventListener('click',()=>{const vals=[];for(let n=1;n<=4;n++){const picked=[...document.querySelectorAll(`[name="q${n}"]:checked`)].map(x=>x.value).sort();vals.push(`Q${n}: ${picked.join(', ')||'—'}`);}const s=document.getElementById('scenario').value.trim(),c=document.getElementById('confidence').value.trim(),o=document.getElementById('answerPreview');o.classList.remove('hidden');o.innerHTML='<b>Answer sheet prepared</b><p>'+vals.map(x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;')).join('<br>')+'</p><p>Scenario response: '+(s?'entered':'not entered')+' · Confidence: '+(c||'not entered')+'</p><p>Send these selections and your scenario response in chat for grading. No answers are revealed here.</p>';});
+document.getElementById('clearBtn').addEventListener('click',()=>{document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(x=>x.checked=false);document.getElementById('answerPreview').classList.add('hidden');});
+</script></body></html>

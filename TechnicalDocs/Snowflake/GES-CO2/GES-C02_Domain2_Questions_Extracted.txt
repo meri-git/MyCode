@@ -1,0 +1,36 @@
+SNOWPRO SPECIALTY GENERATIVE AI (GES-C02)
+Domain 2 — Snowflake Gen AI Functions
+Extracted Practice Questions
+
+============================================================
+QUESTION 1
+============================================================
+
+A platform team at Northwind Logistics is migrating older Snowflake Cortex code to the current AI_ function library before an internal audit that requires every deprecated call to be labelled and justified. Marcus Lindqvist is reviewing calls that use the older SNOWFLAKE.CORTEX.COMPLETE and its TRY_ variant, and must explain to reviewers exactly how the current AI_COMPLETE differs so the rewrite of several hundred call sites is faithful and does not change behaviour.
+
+Which statements about migrating from the legacy COMPLETE functions to AI_COMPLETE are correct? (Choose all that apply.)
+
+A. AI_COMPLETE exists only as a Python API and cannot be called from SQL, so migrating SQL callers requires rewriting them in Snowpark and changing every SQL call site.
+
+B. The legacy SNOWFLAKE.CORTEX.TRY_COMPLETE returns NULL instead of raising when a row fails, a tolerance AI_COMPLETE offers through its error-handling argument.
+
+C. AI_COMPLETE is the current replacement for the legacy SNOWFLAKE.CORTEX.COMPLETE function.
+
+D. AI_COMPLETE splits model settings, response format, and show-details into separate arguments, whereas legacy COMPLETE packed them into a single options object.
+
+
+============================================================
+QUESTION 2
+============================================================
+
+Nadia Okonkwo, an analytics engineer at Meridian Freight, is moving a per-row text-generation step onto Snowflake Cortex AISQL. Each of roughly three million shipment notes per night needs one completion from a hosted LLM, and she has settled on a medium model with a plain text prompt and no structured output. Before she templates the call across the pipeline and it runs inside a fixed nightly window, she wants to be certain which value comes first and how the model is written in SQL, because an argument-order mistake would fail every row.
+
+In the single-string form of AI_COMPLETE, which describes the required arguments and their order?
+
+A. The only required argument is the text prompt; the model is chosen automatically from an account default and cannot be passed into the call by the user.
+
+B. The first argument is a model object returned by a registry lookup and the second is the name of the warehouse that will run the inference.
+
+C. The first argument is the model, given as a string literal such as 'claude-sonnet-4-6', and the second is the text prompt; both are required.
+
+D. The first argument is the text prompt and the second is the model name, both required, with the model given as an unquoted SQL identifier rather than a string.
